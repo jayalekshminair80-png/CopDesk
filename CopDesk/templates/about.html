@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PoliceConnect | About Us</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #344456;
+        }
+
+        .page-banner {
+            background: #102b46;
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .page-banner h1 {
+            margin: 0 0 12px;
+            font-size: 38px;
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .about-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 18px #102b4610;
+        }
+
+        .about-card h2 {
+            color: #176b78;
+        }
+
+        .about-card p,
+        .about-card li {
+            line-height: 1.8;
+        }
+
+        .about-card li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    
+
+    <section class="page-banner">
+        <h1>About PoliceConnect</h1>
+        <p>Technology for better communication and public service.</p>
+    </section>
+
+    <main class="about-container">
+
+        <section class="about-card">
+            <h2>Who We Are</h2>
+            <p>
+                PoliceConnect is a digital complaint management
+                project designed to help citizens submit complaints
+                and follow their progress conveniently.
+            </p>
+            <p>
+                CopDesk is the application module that supports
+                complaint submission, locality selection and
+                complaint-status tracking.
+            </p>
+        </section>
+
+        <section class="about-card">
+            <h2>Our Mission</h2>
+            <p>
+                Our mission is to make complaint management more
+                accessible, organized and transparent by providing
+                a simple digital interface for citizens.
+            </p>
+        </section>
+
+        <section class="about-card">
+            <h2>Our Key Features</h2>
+            <ul>
+                <li>Online complaint submission interface.</li>
+                <li>Selection of a locality and relevant police station.</li>
+                <li>Complaint reference numbers for tracking.</li>
+                <li>Complaint status and progress information.</li>
+                <li>A foundation for future police-station integration.</li>
+            </ul>
+        </section>
+
+        <section class="about-card">
+            <h2>Our Commitment</h2>
+            <p>
+                The project is designed with privacy, accessibility
+                and responsible handling of complaint information
+                in mind. Actual police routing and status updates
+                require a secure backend and authorized integration.
+            </p>
+        </section>
+
+    </main>
+
+    
+</body>
+</html>
+
+{% endblock %}

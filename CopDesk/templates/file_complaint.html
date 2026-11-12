@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PoliceConnect | File Complaint</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #243447;
+        }
+
+        .page-banner {
+            background: #102b46;
+            color: white;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        .form-container {
+            max-width: 780px;
+            margin: 35px auto;
+            padding: 32px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px #102b4612;
+        }
+
+        .form-container h2 {
+            color: #176b78;
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5df;
+            border-radius: 6px;
+            font: inherit;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #42c7b5;
+            border-color: #176b78;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #176b78;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #102b46;
+        }
+
+        .info {
+            background: #e8f7f5;
+            padding: 14px;
+            border-radius: 7px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .privacy-note {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #596879;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <section class="page-banner">
+        <h1>File a Complaint</h1>
+        <p>Provide the details needed to register your complaint.</p>
+    </section>
+
+    <main class="form-container">
+        <h2>Complaint Registration Form</h2>
+
+        <div class="info">
+            Choose the locality where the incident occurred.
+            Select the relevant station and provide accurate details.
+        </div>
+
+        <form action="{% url 'CopDesk:file_complaint' %}" method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="full_name">Full Name</label>
+                <input type="text" id="full_name" name="full_name"
+                       maxlength="100" autocomplete="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                       maxlength="254" autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone"
+                       maxlength="20" autocomplete="tel" required>
+            </div>
+
+            <div class="form-group">
+                <label for="locality">Incident Locality</label>
+                <select id="locality" name="locality" required>
+                    <option value="">Select locality</option>
+                    <option value="locality_a">Locality A (Demo)</option>
+                    <option value="locality_b">Locality B (Demo)</option>
+                    <option value="locality_c">Locality C (Demo)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="station">Police Station</label>
+                <select id="station" name="station" required>
+                    <option value="">Select police station</option>
+                    <option value="station_a">Station A (Demo)</option>
+                    <option value="station_b">Station B (Demo)</option>
+                    <option value="station_c">Station C (Demo)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Complaint Category</label>
+                <select id="category" name="category" required>
+                    <option value="">Select category</option>
+                    <option value="theft">Theft</option>
+                    <option value="fraud">Fraud</option>
+                    <option value="cybercrime">Cybercrime</option>
+                    <option value="missing_person">Missing Person</option>
+                    <option value="harassment">Harassment</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="incident_date">Incident Date</label>
+                <input type="date" id="incident_date"
+                       name="incident_date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Complaint Description</label>
+                <textarea id="description" name="description"
+                          maxlength="5000"
+                          placeholder="Describe what happened..."
+                          required></textarea>
+            </div>
+
+            <p class="privacy-note">
+                Submit only information necessary for your complaint.
+                Do not include passwords, banking PINs or other
+                unnecessary sensitive information.
+            </p>
+
+            <button type="submit" class="submit-btn">
+                Submit Complaint
+            </button>
+        </form>
+    </main>
+
+    
+
+</body>
+</html>
+
+{% endblock %}

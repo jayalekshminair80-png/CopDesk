@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PoliceConnect | Complaint Status</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #243447;
+        }
+
+        .banner {
+            background: #102b46;
+            color: white;
+            text-align: center;
+            padding: 48px 20px;
+        }
+
+        .status-container {
+            max-width: 650px;
+            margin: 45px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px #102b4612;
+        }
+
+        h2 {
+            color: #176b78;
+            text-align: center;
+        }
+
+        .form-group {
+            margin: 25px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd5df;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #176b78;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #102b46;
+        }
+
+        .status-info {
+            margin-top: 25px;
+            background: #e8f7f5;
+            border-radius: 8px;
+            padding: 18px;
+            line-height: 1.8;
+        }
+
+        .steps {
+            margin-top: 25px;
+            padding-left: 25px;
+            line-height: 2;
+        }
+
+        .note {
+            color: #596879;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    
+
+    <section class="banner">
+        <h1>Complaint Status</h1>
+        <p>Track the progress of your submitted complaint.</p>
+    </section>
+
+    <main class="status-container">
+        <h2>Track Your Complaint</h2>
+
+        <p>
+            Enter the reference number provided when your complaint
+            was registered.
+        </p>
+
+        <form action="{%  url 'CopDesk:complaint_status'%}" method="get">
+            <div class="form-group">
+                <label for="reference">Complaint Reference Number</label>
+                <input type="text" id="reference"
+                       name="reference"
+                       placeholder="Example: PC-2026-0001"
+                       maxlength="50" required>
+            </div>
+
+            <button type="submit">Check Status</button>
+        </form>
+
+        {% if complaint %}
+        <div class="status-info">
+            <h3>Complaint Details</h3>
+
+            <p>
+                <strong>Reference:</strong>
+                {{ complaint.reference }}
+            </p>
+
+            <p>
+                <strong>Category:</strong>
+                {{ complaint.category }}
+            </p>
+
+            <p>
+                <strong>Police Station:</strong>
+                {{ complaint.station }}
+            </p>
+
+            <p>
+                <strong>Current Status:</strong>
+                {{ complaint.status }}
+            </p>
+        </div>
+        {% elif searched %}
+        <div class="status-info">
+            No complaint was found for that reference number.
+            Please check the number and try again.
+        </div>
+        {% endif %}
+
+        <h3>Possible Complaint Stages</h3>
+
+        <ol class="steps">
+            <li>Complaint Submitted</li>
+            <li>Under Review</li>
+            <li>Assigned for Action</li>
+            <li>Resolved or Closed</li>
+        </ol>
+
+        <p class="note">
+            The status displayed must come from the secure Django
+            backend. This page alone cannot retrieve or update
+            real complaint records.
+        </p>
+    </main>
+
+    
+
+</body>
+</html>
+
+{% endblock %}

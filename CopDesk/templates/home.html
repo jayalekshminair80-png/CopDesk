@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PoliceConnect | Home</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #243447;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #102b46, #176b78);
+            color: white;
+            padding: 90px 8%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #42c7b5;
+            color: #102b46;
+            padding: 14px 24px;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            margin: 6px;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+        .section {
+            padding: 50px 7%;
+            text-align: center;
+        }
+
+        .section h2 {
+            color: #102b46;
+            font-size: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px #102b4610;
+        }
+
+        .card h3 {
+            color: #176b78;
+        }
+
+        .card p {
+            line-height: 1.7;
+        }
+
+        .icon {
+            font-size: 35px;
+        }
+
+        .notice {
+            background: #fff5dc;
+            color: #684d12;
+            padding: 16px;
+            margin: 25px auto 0;
+            max-width: 850px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <section class="hero">
+        <h1>Welcome to PoliceConnect</h1>
+        <p>
+            A simpler way to submit complaints, select your
+            local police station, and track complaint progress
+            through one convenient platform.
+        </p>
+
+        <a href="{% url 'CopDesk:file_complaint' %}" class="btn">
+            File a Complaint
+        </a>
+
+        <a href="{% url 'CopDesk:complaint_status' %}" class="btn">
+            Track Complaint
+        </a>
+    </section>
+
+    <section class="section">
+        <h2>How PoliceConnect Works</h2>
+        <p>
+            Connecting citizens with the appropriate police station.
+        </p>
+
+        <div class="cards">
+            <div class="card">
+                <div class="icon">📝</div>
+                <h3>File a Complaint</h3>
+                <p>
+                    Submit complaint details and choose the
+                    locality associated with your police station.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📍</div>
+                <h3>Select Your Locality</h3>
+                <p>
+                    Identify the relevant area so the complaint
+                    can be routed to the appropriate station.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🔎</div>
+                <h3>Track Progress</h3>
+                <p>
+                    Check the status of a submitted complaint
+                    using its reference number.
+                </p>
+            </div>
+        </div>
+
+        <div class="notice">
+            <strong>Important:</strong> PoliceConnect is a
+            project interface. Until official integration is
+            implemented, submitting a form does not send a
+            complaint to a real police station. For emergencies,
+            contact the appropriate emergency service directly.
+        </div>
+    </section>
+
+   
+</body>
+</html>
+
+{% endblock %}

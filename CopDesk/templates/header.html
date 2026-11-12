@@ -1,0 +1,71 @@
+<style>
+    .pc-header {
+        background: #102b46;
+        color: white;
+        padding: 16px 6%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        font-family: Arial, sans-serif;
+    }
+
+    .pc-logo {
+        font-size: 25px;
+        font-weight: bold;
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    .pc-logo span {
+        color: #42c7b5;
+    }
+
+    .pc-nav {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    .pc-nav a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .pc-nav a:hover {
+        color: #42c7b5;
+    }
+
+    .pc-nav .pc-nav-button {
+        background: #42c7b5;
+        color: #102b46;
+        padding: 10px 15px;
+        border-radius: 6px;
+    }
+
+    .pc-nav .pc-nav-button:hover {
+        background: #ffffff;
+        color: #102b46;
+    }
+</style>
+
+<header class="pc-header">
+    <a href="/" class="pc-logo">
+        Police<span>Connect</span>
+    </a>
+
+    <nav class="pc-nav">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="{% url 'CopDesk:file_complaint' %}">File Complaint</a>
+        <a href="{% url 'CopDesk:complaint_status' %}">Complaint Status</a>
+        <a href="/contact/">Contact</a>
+        <a href="{% url 'CopDesk:file_complaint' %}" class="pc-nav-button">
+            Get Help
+        </a>
+    </nav>
+</header>
