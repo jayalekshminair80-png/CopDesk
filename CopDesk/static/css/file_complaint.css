@@ -1,0 +1,90 @@
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #243447;
+        }
+
+        .page-banner {
+            background: #102b46;
+            color: white;
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        .form-container {
+            max-width: 780px;
+            margin: 35px auto;
+            padding: 32px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px #102b4612;
+        }
+
+        .form-container h2 {
+            color: #176b78;
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5df;
+            border-radius: 6px;
+            font: inherit;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #42c7b5;
+            border-color: #176b78;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #176b78;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #102b46;
+        }
+
+        .info {
+            background: #e8f7f5;
+            padding: 14px;
+            border-radius: 7px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .privacy-note {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #596879;
+        }
+    

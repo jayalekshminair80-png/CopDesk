@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block content %}
 
 <!DOCTYPE html>
@@ -7,84 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PoliceConnect | Contact</title>
-
-    <style>
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #243447;
-        }
-
-        .banner {
-            background: #102b46;
-            color: white;
-            text-align: center;
-            padding: 50px 20px;
-        }
-
-        .contact-container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 0 20px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
-        }
-
-        .contact-card {
-            background: white;
-            padding: 28px;
-            border-radius: 12px;
-            box-shadow: 0 4px 18px #102b4610;
-        }
-
-        h2 {
-            color: #176b78;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin: 15px 0 8px;
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccd5df;
-            border-radius: 6px;
-            font: inherit;
-        }
-
-        textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
-
-        button {
-            width: 100%;
-            padding: 13px;
-            margin-top: 18px;
-            background: #176b78;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #102b46;
-        }
-
-        .contact-card p {
-            line-height: 1.8;
-        }
-    </style>
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
 </head>
 
 <body>
@@ -122,27 +46,33 @@
         <section class="contact-card">
             <h2>Send a Message</h2>
 
-            <form action="{% url 'CopDesk:contact'%}" method="post">
-                {% csrf_token %}
+           <form action="{% url 'CopDesk:contact' %}" method="post">
+    {% csrf_token %}
 
-                <label for="name">Your Name</label>
-                <input type="text" id="name" name="name"
-                       maxlength="100" required>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="success-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
 
-                <label for="email">Email Address</label>
-                <input type="email" id="email" name="email"
-                       maxlength="254" required>
+    {% for field in form %}
+        <label for="{{ field.id_for_label }}">
+            {{ field.label }}
+        </label>
 
-                <label for="subject">Subject</label>
-                <input type="text" id="subject" name="subject"
-                       maxlength="150" required>
+        {{ field }}
 
-                <label for="message">Message</label>
-                <textarea id="message" name="message"
-                          maxlength="3000" required></textarea>
+        {% for error in field.errors %}
+            <p style="color: red; font-size: 13px;">
+                {{ error }}
+            </p>
+        {% endfor %}
+    {% endfor %}
 
-                <button type="submit">Send Message</button>
-            </form>
+    <button type="submit">Send Message</button>
+</form>
         </section>
 
     </main>

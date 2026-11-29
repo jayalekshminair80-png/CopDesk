@@ -1,0 +1,158 @@
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #243447;
+        }
+
+        .banner {
+            background: #102b46;
+            color: white;
+            text-align: center;
+            padding: 48px 20px;
+        }
+
+        .banner h1 {
+            margin: 0 0 12px;
+            font-size: 32px;
+        }
+
+        .banner p {
+            margin: 0;
+            color: #d5e1ec;
+        }
+
+        .status-container {
+            max-width: 700px;
+            margin: 45px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px #102b4612;
+        }
+
+        h2 {
+            color: #176b78;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .intro {
+            text-align: center;
+            color: #596879;
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin: 25px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd5df;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #176b78;
+            box-shadow: 0 0 0 3px #176b7815;
+        }
+
+        .error {
+            color: #dc3545;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #176b78;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #102b46;
+        }
+
+        .status-info {
+            margin-top: 30px;
+            background: #e8f7f5;
+            border-left: 4px solid #176b78;
+            border-radius: 8px;
+            padding: 22px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .status-info h3 {
+            color: #176b78;
+            margin-top: 0;
+        }
+
+        .current-status {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #176b78;
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .not-found {
+            margin-top: 25px;
+            padding: 16px;
+            background: #fff0f0;
+            color: #b42318;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        .steps {
+            margin-top: 35px;
+            padding-left: 25px;
+            line-height: 2;
+        }
+
+        .steps h3 {
+            color: #102b46;
+        }
+
+        .note {
+            color: #596879;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .status-container {
+                margin: 25px 15px;
+                padding: 22px;
+            }
+
+            .banner h1 {
+                font-size: 26px;
+            }
+        }
+    

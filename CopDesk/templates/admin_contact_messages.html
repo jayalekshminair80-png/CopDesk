@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/admin_complaints.css' %}">
+
+<div class="admin-complaints-container">
+
+    <h1>Contact Messages</h1>
+    <p>Messages submitted through the PoliceConnect contact form.</p>
+
+    <form method="GET" class="complaint-search-form">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by name, email or subject..."
+            value="{{ search_query }}"
+        >
+
+        <button type="submit">Search</button>
+
+        <a href="{% url 'CopDesk:admin_contact_messages' %}">Clear</a>
+    </form>
+
+    <div class="complaints-table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Read Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for message in contact_messages %}
+                <tr>
+                    <td>{{ message.name }}</td>
+                    <td>{{ message.email }}</td>
+                    <td>{{ message.subject }}</td>
+                    <td>{{ message.created_at|date:"d M Y" }}</td>
+
+                    <td>
+                        {% if message.is_read %}
+                            <span class="status">Read</span>
+                        {% else %}
+                            <span class="status unread-status">Unread</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <a href="{% url 'CopDesk:admin_view_message' message.id %}"
+                        class="back-btn view-message-btn">
+                            View Message
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6">No contact messages found.</td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

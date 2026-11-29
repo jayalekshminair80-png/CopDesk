@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/admin_complaints.css' %}">
+
+<div class="admin-complaints-container">
+
+    <h1>All Complaints</h1>
+    <p>View and manage complaints submitted by citizens.</p>
+
+    <form method="GET" class="complaint-search-form">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by Complaint ID, Name, Email or Police Station..."
+        value="{{ search_query }}"
+    >
+
+    <button type="submit">Search</button>
+
+    <a href="{% url 'CopDesk:admin_complaints' %}">Clear</a>
+
+</form>
+
+
+    <div class="complaints-table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Complaint ID</th>
+                    <th>Citizen Name</th>
+                    <th>Complaint Type</th>
+                    <th>Subject</th>
+                    <th>Police Station</th>
+                    <th>Incident Date</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for complaint in complaints %}
+                <tr>
+                    <td>{{ complaint.complaint_id }}</td>
+                    <td>{{ complaint.full_name }}</td>
+                    <td>{{ complaint.complaint_type }}</td>
+                    <td>{{ complaint.subject }}</td>
+                    <td>{{ complaint.police_station }}</td>
+                    <td>{{ complaint.incident_date }}</td>
+                   
+
+                <td>
+                    <form method="POST"
+                        action="{% url 'CopDesk:admin_update_complaint_status' complaint.complaint_id %}">
+
+                        {% csrf_token %}
+
+                        <select name="status" required>
+                            <option value="Pending" {% if complaint.status == 'Pending' %}selected{% endif %}>Pending</option>
+
+                            <option value="Under Review" {% if complaint.status == 'Under Review' %}selected{% endif %}>Under Review</option>
+
+                            <option value="In Progress" {% if complaint.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+
+                            <option value="Resolved" {% if complaint.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                        </select>
+                        <td>
+                        <button type="submit" class="update-status-btn">
+                            Update
+                        </button>
+                        </td>
+                    </form>
+                </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="8">No complaints have been submitted yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

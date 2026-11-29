@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+<div class="admin-dashboard">
+
+    <div class="dashboard-heading">
+    <div>
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, {{ request.user.username }}!</p>
+    </div>
+
+        <form method="POST" action="{% url 'CopDesk:admin_logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </div>
+
+
+    <div class="admin-navigation">
+        <!-- <a href="{% url 'CopDesk:admin_dashboard' %}">Dashboard</a> -->
+        <a href="{% url 'CopDesk:admin_complaints' %}">All Complaints</a>
+        <a href="{% url 'CopDesk:admin_contact_messages' %}">Contact Messages</a>
+    </div>
+
+
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+            <h3>Total Complaints</h3>
+            <h2>{{ total_complaints }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Complaints</h3>
+            <h2>{{ pending_complaints }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>In Progress</h3>
+            <h2>{{ in_progress_complaints }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Resolved Complaints</h3>
+            <h2>{{ resolved_complaints }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Contact Messages</h3>
+            <h2>{{ total_messages }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Unread Messages</h3>
+            <h2>{{ unread_messages }}</h2>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

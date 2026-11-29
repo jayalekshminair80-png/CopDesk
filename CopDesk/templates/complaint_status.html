@@ -1,102 +1,19 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block content %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>PoliceConnect | Complaint Status</title>
 
-    <style>
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #243447;
-        }
-
-        .banner {
-            background: #102b46;
-            color: white;
-            text-align: center;
-            padding: 48px 20px;
-        }
-
-        .status-container {
-            max-width: 650px;
-            margin: 45px auto;
-            padding: 30px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px #102b4612;
-        }
-
-        h2 {
-            color: #176b78;
-            text-align: center;
-        }
-
-        .form-group {
-            margin: 25px 0;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 9px;
-            font-weight: bold;
-        }
-
-        input {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #ccd5df;
-            border-radius: 6px;
-            font-size: 16px;
-        }
-
-        button {
-            width: 100%;
-            padding: 14px;
-            background: #176b78;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #102b46;
-        }
-
-        .status-info {
-            margin-top: 25px;
-            background: #e8f7f5;
-            border-radius: 8px;
-            padding: 18px;
-            line-height: 1.8;
-        }
-
-        .steps {
-            margin-top: 25px;
-            padding-left: 25px;
-            line-height: 2;
-        }
-
-        .note {
-            color: #596879;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-    </style>
+     <link rel="stylesheet" href="{% static 'css/complaint_status.css' %}">
 </head>
 
 <body>
-
-    
 
     <section class="banner">
         <h1>Complaint Status</h1>
@@ -104,73 +21,131 @@
     </section>
 
     <main class="status-container">
+
         <h2>Track Your Complaint</h2>
 
-        <p>
-            Enter the reference number provided when your complaint
-            was registered.
+        <p class="intro">
+            Enter the unique Complaint ID received after successful
+            complaint registration to check its current status.
         </p>
 
-        <form action="{%  url 'CopDesk:complaint_status'%}" method="get">
-            <div class="form-group">
-                <label for="reference">Complaint Reference Number</label>
-                <input type="text" id="reference"
-                       name="reference"
-                       placeholder="Example: PC-2026-0001"
-                       maxlength="50" required>
-            </div>
+        <!-- Complaint Tracking Form -->
+
+        <form action="{% url 'CopDesk:complaint_status' %}" method="get">
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
 
             <button type="submit">Check Status</button>
+
         </form>
 
+        <!-- Complaint Details -->
+
         {% if complaint %}
-        <div class="status-info">
-            <h3>Complaint Details</h3>
 
-            <p>
-                <strong>Reference:</strong>
-                {{ complaint.reference }}
-            </p>
+            <div class="status-info">
 
-            <p>
-                <strong>Category:</strong>
-                {{ complaint.category }}
-            </p>
+                <h3>Complaint Details</h3>
 
-            <p>
-                <strong>Police Station:</strong>
-                {{ complaint.station }}
-            </p>
+                <p>
+                    <strong>Complaint ID:</strong>
+                    {{ complaint.complaint_id }}
+                </p>
 
-            <p>
-                <strong>Current Status:</strong>
-                {{ complaint.status }}
-            </p>
-        </div>
-        {% elif searched %}
-        <div class="status-info">
-            No complaint was found for that reference number.
-            Please check the number and try again.
-        </div>
+                <p>
+                    <strong>Name:</strong>
+                    {{ complaint.full_name }}
+                </p>
+
+                <p>
+                    <strong>Category:</strong>
+                    {{ complaint.complaint_type }}
+                </p>
+
+                <p>
+                    <strong>Subject:</strong>
+                    {{ complaint.subject }}
+                </p>
+
+                <p>
+                    <strong>Locality:</strong>
+                    {{ complaint.locality }}
+                </p>
+
+                <p>
+                    <strong>Police Station:</strong>
+                    {{ complaint.police_station }}
+                </p>
+
+                <p>
+                    <strong>Incident Date:</strong>
+                    {{ complaint.incident_date }}
+                </p>
+
+                <p>
+                    <strong>Submitted On:</strong>
+                    {{ complaint.created_at|date:"d M Y, h:i A" }}
+                </p>
+
+                <p>
+                    <strong>Current Status:</strong>
+                    <span class="current-status">
+                        {{ complaint.status }}
+                    </span>
+                </p>
+
+            </div>
+
+        {% elif searched and not form.errors %}
+
+            <div class="not-found">
+                <strong>Complaint Not Found!</strong>
+                <p>
+                    No complaint was found for the entered Complaint ID.
+                    Please check your reference number and try again.
+                </p>
+            </div>
+
         {% endif %}
 
-        <h3>Possible Complaint Stages</h3>
+        <!-- Complaint Stages -->
 
-        <ol class="steps">
-            <li>Complaint Submitted</li>
-            <li>Under Review</li>
-            <li>Assigned for Action</li>
-            <li>Resolved or Closed</li>
-        </ol>
+        <div class="steps">
+
+            <h3>Possible Complaint Stages</h3>
+
+            <ol>
+                <li>Complaint Submitted</li>
+                <li>Under Review</li>
+                <li>In Progress</li>
+                <li>Resolved</li>
+            </ol>
+
+        </div>
 
         <p class="note">
-            The status displayed must come from the secure Django
-            backend. This page alone cannot retrieve or update
-            real complaint records.
+            Complaint information is retrieved from the PoliceConnect
+            database. Status updates depend on the information updated
+            by the authorized administrator.
         </p>
-    </main>
 
-    
+    </main>
 
 </body>
 </html>

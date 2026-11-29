@@ -1,0 +1,49 @@
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #344456;
+        }
+
+        .page-banner {
+            background: #102b46;
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .page-banner h1 {
+            margin: 0 0 12px;
+            font-size: 38px;
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+
+        .about-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 18px #102b4610;
+        }
+
+        .about-card h2 {
+            color: #176b78;
+        }
+
+        .about-card p,
+        .about-card li {
+            line-height: 1.8;
+        }
+
+        .about-card li {
+            margin-bottom: 10px;
+        }
+    

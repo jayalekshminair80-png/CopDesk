@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/admin_complaints.css' %}">
+
+<div class="admin-complaints-container">
+
+    <h1>Message Details</h1>
+    <p>View the complete message submitted by the citizen.</p>
+
+    <div class="message-details-card">
+
+        <div class="message-detail-item">
+            <strong>Sender Name</strong>
+            <p>{{ contact_message.name }}</p>
+        </div>
+
+        <div class="message-detail-item">
+            <strong>Email Address</strong>
+            <p>{{ contact_message.email }}</p>
+        </div>
+
+        <div class="message-detail-item">
+            <strong>Subject</strong>
+            <p>{{ contact_message.subject }}</p>
+        </div>
+
+        <div class="message-detail-item">
+            <strong>Date Received</strong>
+            <p>{{ contact_message.created_at|date:"d M Y, h:i A" }}</p>
+        </div>
+
+        <div class="message-content">
+            <strong>Message</strong>
+            <p>{{ contact_message.message }}</p>
+        </div>
+
+        <p>
+            <strong>Status:</strong>
+            {% if contact_message.is_read %}
+                <span class="status">Read</span>
+            {% else %}
+                <span class="status unread-status">Unread</span>
+            {% endif %}
+        </p>
+
+        <a href="{% url 'CopDesk:admin_contact_messages' %}"
+           class="back-btn">
+            Back to Contact Messages
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

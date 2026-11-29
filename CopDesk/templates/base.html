@@ -1,4 +1,13 @@
 {% include 'header.html' %}
+{% if request.resolver_match.url_name != 'admin_login' %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endif %}
 {% block content %}
 
 {% endblock %}

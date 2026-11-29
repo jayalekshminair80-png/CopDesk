@@ -1,0 +1,92 @@
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #243447;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #102b46, #176b78);
+            color: white;
+            padding: 90px 8%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #42c7b5;
+            color: #102b46;
+            padding: 14px 24px;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            margin: 6px;
+        }
+
+        .btn:hover {
+            background: white;
+        }
+
+        .section {
+            padding: 50px 7%;
+            text-align: center;
+        }
+
+        .section h2 {
+            color: #102b46;
+            font-size: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px #102b4610;
+        }
+
+        .card h3 {
+            color: #176b78;
+        }
+
+        .card p {
+            line-height: 1.7;
+        }
+
+        .icon {
+            font-size: 35px;
+        }
+
+        .notice {
+            background: #fff5dc;
+            color: #684d12;
+            padding: 16px;
+            margin: 25px auto 0;
+            max-width: 850px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
