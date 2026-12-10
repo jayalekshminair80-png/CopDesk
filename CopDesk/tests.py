@@ -18,6 +18,7 @@ from .models import (
     ComplaintNote,
     ComplaintStatusHistory,
     PoliceStation,
+    RetentionPolicy,
     StaffNotification,
     StaffProfile,
 )
@@ -474,6 +475,34 @@ class StaffSecurityAndAdminFeatureTests(TestCase):
         self.assertContains(response, 'Automatic deletion is disabled')
         self.assertEqual(Complaint.objects.count(), 1)
 
+    def test_administrator_can_record_retention_policy(self):
+        force_mfa_verified_login(self.client, self.user)
+
+        response = self.client.post(
+            reverse('CopDesk:admin_retention_status'),
+            {
+                'complaint_retention_days': '365',
+                'audit_retention_days': '730',
+                'approving_authority': 'State Data Protection Office',
+            },
+        )
+
+        self.assertRedirects(
+            response,
+            reverse('CopDesk:admin_retention_status'),
+            fetch_redirect_response=False,
+        )
+        policy = RetentionPolicy.objects.get()
+        self.assertEqual(policy.complaint_retention_days, 365)
+        self.assertEqual(policy.audit_retention_days, 730)
+        self.assertEqual(policy.approving_authority, 'State Data Protection Office')
+        self.assertEqual(policy.approved_by, self.user)
+        self.assertIsNotNone(policy.approved_at)
+        self.assertTrue(AuditEvent.objects.filter(
+            actor=self.user,
+            action='retention_policy.approved',
+        ).exists())
+
     def test_queue_status_station_and_follow_up_filters(self):
         station = PoliceStation.objects.create(
             name='North Precinct',
@@ -537,7 +566,7 @@ class StaffSecurityAndAdminFeatureTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         temporary_password = response.context['temporary_password']
-        self.assertEqual(len(temporary_password), 12)
+        self.assertEqual(len(temporary_password), 8)
         self.assertContains(response, 'It is shown only once')
         new_user = get_user_model().objects.get(username='new-officer')
         new_profile = StaffProfile.objects.get(user=new_user)

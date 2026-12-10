@@ -60,7 +60,7 @@
                     {% else %}
                         <li class="nav-item">
                             <a class="nav-link pc-admin-login-link{% if current_page == 'admin_login' %} active{% endif %}" href="{% url 'CopDesk:admin_login' %}"{% if current_page == 'admin_login' %} aria-current="page"{% endif %}>
-                                <span class="pc-sidebar-icon" aria-hidden="true">08</span>Admin sign in
+                                <span class="pc-sidebar-icon" aria-hidden="true">08</span>Sign In
                             </a>
                         </li>
                     {% endif %}
@@ -81,8 +81,8 @@
     <div class="pc-topbar-context">
         <span class="pc-topbar-indicator" aria-hidden="true"></span>
         <div>
-            <strong>PUBLIC SERVICE PORTAL</strong>
-            <span>Connecting citizens with local services</span>
+            <strong>POLICECONNECT PUBLIC SERVICE PORTAL</strong>
+            <span>Community assistance · Complaint services · Public information</span>
         </div>
     </div>
     <div class="pc-topbar-actions">
@@ -93,7 +93,7 @@
                 <button class="pc-topbar-admin" type="submit">Sign out</button>
             </form>
         {% else %}
-            <a class="pc-topbar-admin" href="{% url 'CopDesk:admin_login' %}">Admin sign in <span aria-hidden="true">↗</span></a>
+            <a class="pc-topbar-admin" href="{% url 'CopDesk:admin_login' %}">Sign In <span aria-hidden="true">↗</span></a>
         {% endif %}
         <a class="btn pc-topbar-cta" href="{% url 'CopDesk:file_complaint' %}">File a complaint <span aria-hidden="true">→</span></a>
     </div>

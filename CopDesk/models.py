@@ -199,6 +199,24 @@ class StaffProfile(models.Model):
         return f'{self.user.username} ({self.role})'
 
 
+class RetentionPolicy(models.Model):
+    complaint_retention_days = models.PositiveIntegerField()
+    audit_retention_days = models.PositiveIntegerField()
+    approving_authority = models.CharField(max_length=200)
+    approved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name='approved_retention_policies',
+    )
+    approved_at = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return 'PoliceConnect retention policy'
+
+
 class AuditEvent(models.Model):
     actor = models.ForeignKey(
         settings.AUTH_USER_MODEL,

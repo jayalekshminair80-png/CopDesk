@@ -40,6 +40,7 @@ from .models import (
     ContactMessage,
     PoliceStation,
     AuditEvent,
+    RetentionPolicy,
     StaffNotification,
     StaffProfile,
 )
@@ -52,6 +53,7 @@ from .forms import (
     ComplaintStatusUpdateForm,
     ContactMessageForm,
     PoliceStationForm,
+    RetentionPolicyForm,
     StaffAccountForm,
     StaffMFACodeForm,
     StaffRoleForm,
@@ -1186,7 +1188,11 @@ def admin_view_message(request, message_id):
 def admin_add_staff(request):
     form = StaffAccountForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
-        temporary_password = secrets.token_urlsafe(9)
+        password_characters = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'
+        temporary_password = ''.join(
+            secrets.choice(password_characters)
+            for _ in range(8)
+        )
         try:
             with transaction.atomic():
                 user = get_user_model().objects.create_user(
@@ -1275,7 +1281,44 @@ def admin_audit_log(request):
 @staff_roles_required(StaffProfile.ADMINISTRATOR)
 def admin_retention_status(request):
     _audit(request.user, 'retention_policy.viewed', 'retention_policy')
-    return render(request, 'admin_retention_status.html')
+    policy = RetentionPolicy.objects.first()
+    initial = None
+    if policy:
+        initial = {
+            'complaint_retention_days': policy.complaint_retention_days,
+            'audit_retention_days': policy.audit_retention_days,
+            'approving_authority': policy.approving_authority,
+        }
+    form = RetentionPolicyForm(request.POST or None, initial=initial)
+    if request.method == 'POST' and form.is_valid():
+        if policy is None:
+            policy = RetentionPolicy()
+        policy.complaint_retention_days = form.cleaned_data['complaint_retention_days']
+        policy.audit_retention_days = form.cleaned_data['audit_retention_days']
+        policy.approving_authority = form.cleaned_data['approving_authority'].strip()
+        policy.approved_by = request.user
+        policy.approved_at = timezone.now()
+        policy.save()
+        _audit(
+            request.user,
+            'retention_policy.approved',
+            'retention_policy',
+            str(policy.pk),
+            {
+                'complaint_retention_days': policy.complaint_retention_days,
+                'audit_retention_days': policy.audit_retention_days,
+                'approving_authority': policy.approving_authority,
+            },
+        )
+        messages.success(
+            request,
+            'Retention policy approved and recorded. Automatic deletion remains disabled.',
+        )
+        return redirect('CopDesk:admin_retention_status')
+    return render(request, 'admin_retention_status.html', {
+        'form': form,
+        'policy': policy,
+    })
 
 
 @staff_roles_required(StaffProfile.ADMINISTRATOR, StaffProfile.SUPERVISOR)

@@ -214,6 +214,24 @@ class StaffAccountForm(forms.Form):
         return username
 
 
+class RetentionPolicyForm(forms.Form):
+    complaint_retention_days = forms.IntegerField(
+        label='Complaint retention period (days)',
+        min_value=1,
+        max_value=3650,
+    )
+    audit_retention_days = forms.IntegerField(
+        label='Audit retention period (days)',
+        min_value=1,
+        max_value=3650,
+    )
+    approving_authority = forms.CharField(
+        label='Approving authority',
+        max_length=200,
+        help_text='Name or reference for the authorized approving body.',
+    )
+
+
 
 class ComplaintStatusUpdateForm(forms.ModelForm):
 

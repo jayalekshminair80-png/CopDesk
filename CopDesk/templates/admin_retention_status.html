@@ -6,9 +6,39 @@
     <section class="pc-admin-card">
         <span class="pc-kicker">DATA GOVERNANCE</span>
         <h1>Retention policy status</h1>
-        <p><strong>No authorized retention period has been approved.</strong></p>
-        <p>Automatic deletion is disabled. Complaint and audit records will not be deleted by this application unless an approved policy and an authorized process are established.</p>
-        <p class="mb-0">Consult the responsible data-protection authority before setting a retention period.</p>
+        {% if policy %}
+            <p><strong>Retention policy recorded and approved.</strong></p>
+            <dl>
+                <dt>Complaint records</dt>
+                <dd>{{ policy.complaint_retention_days }} days</dd>
+                <dt>Audit records</dt>
+                <dd>{{ policy.audit_retention_days }} days</dd>
+                <dt>Approving authority</dt>
+                <dd>{{ policy.approving_authority }}</dd>
+                <dt>Approved by</dt>
+                <dd>{{ policy.approved_by.username }} at {{ policy.approved_at|date:"Y-m-d H:i" }} UTC</dd>
+            </dl>
+        {% else %}
+            <p><strong>No authorized retention period has been approved.</strong></p>
+        {% endif %}
+        <p><strong>Automatic deletion is disabled.</strong> Records will not be deleted by this application unless a separately authorized deletion process is implemented and verified.</p>
+        <p>Only record a period after approval by the responsible data-protection authority.</p>
+    </section>
+    <section class="pc-admin-card mt-4">
+        <h2>Record approved retention period</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="pc-form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                    {% for error in field.errors %}<p class="pc-field-error">{{ error }}</p>{% endfor %}
+                </div>
+            {% endfor %}
+            {% for error in form.non_field_errors %}<p class="pc-field-error">{{ error }}</p>{% endfor %}
+            <button class="btn btn-primary pc-submit-btn" type="submit">Approve and record policy</button>
+        </form>
     </section>
 </section>
 {% endblock %}
