@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Aggregate reports | PoliceConnect{% endblock %}
+{% block content %}
+<section class="container py-5 pc-admin-page">
+    <a class="pc-admin-back" href="{% url 'CopDesk:admin_dashboard' %}">← Back to dashboard</a>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <div><h1>Aggregate reports</h1><p class="mb-0">Only grouped totals are included; no complaint-level or personal data is exported.</p></div>
+        <a class="btn btn-primary" href="{% url 'CopDesk:admin_aggregate_report_csv' %}">Download aggregate CSV</a>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <section class="pc-admin-card">
+                <h2>Recent monthly totals</h2>
+                <div class="table-responsive">
+                    <table class="table"><thead><tr><th>Month</th><th>Complaints</th></tr></thead>
+                        <tbody>{% for row in monthly_totals %}<tr><td>{{ row.month|date:"F Y" }}</td><td>{{ row.total }}</td></tr>{% empty %}<tr><td colspan="2">No complaint data.</td></tr>{% endfor %}</tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        <div class="col-md-6">
+            <section class="pc-admin-card">
+                <h2>Totals by status</h2>
+                <div class="table-responsive">
+                    <table class="table"><thead><tr><th>Status</th><th>Complaints</th></tr></thead>
+                        <tbody>{% for row in status_totals %}<tr><td>{{ row.status }}</td><td>{{ row.total }}</td></tr>{% empty %}<tr><td colspan="2">No complaint data.</td></tr>{% endfor %}</tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Add staff account | PoliceConnect{% endblock %}
+{% block content %}
+<section class="container py-5 pc-admin-page">
+    <a class="pc-admin-back" href="{% url 'CopDesk:admin_staff_roles' %}">← Back to staff roles</a>
+    <h1>Add a staff account</h1>
+    <p>Create an individual login for a staff member. They will choose a new password and set up their own authenticator when they first sign in.</p>
+
+    {% if temporary_password %}
+        <section class="pc-admin-card mb-4" aria-live="polite">
+            <h2>Account created</h2>
+            <p><strong>Username:</strong> {{ created_user.username }}</p>
+            <p><strong>Role:</strong> {{ created_role }}</p>
+            <p>Give this temporary password to the staff member through a secure channel. It is shown only once; they must replace it at first sign-in.</p>
+            <p class="mb-0"><strong>Temporary password:</strong> <code>{{ temporary_password }}</code></p>
+        </section>
+    {% endif %}
+
+    <section class="pc-admin-card">
+        <form method="post">
+            {% csrf_token %}
+            {% for error in form.non_field_errors %}<p class="pc-field-error">{{ error }}</p>{% endfor %}
+            {% for field in form %}
+                <div class="pc-form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}<p class="pc-field-error">{{ error }}</p>{% endfor %}
+                </div>
+            {% endfor %}
+            <button class="btn btn-primary pc-submit-btn" type="submit">Create staff account</button>
+        </form>
+    </section>
+</section>
+{% endblock %}

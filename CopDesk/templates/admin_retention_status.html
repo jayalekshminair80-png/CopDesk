@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Data retention status | PoliceConnect{% endblock %}
+{% block content %}
+<section class="container py-5 pc-admin-page">
+    <a class="pc-admin-back" href="{% url 'CopDesk:admin_dashboard' %}">← Back to dashboard</a>
+    <section class="pc-admin-card">
+        <span class="pc-kicker">DATA GOVERNANCE</span>
+        <h1>Retention policy status</h1>
+        <p><strong>No authorized retention period has been approved.</strong></p>
+        <p>Automatic deletion is disabled. Complaint and audit records will not be deleted by this application unless an approved policy and an authorized process are established.</p>
+        <p class="mb-0">Consult the responsible data-protection authority before setting a retention period.</p>
+    </section>
+</section>
+{% endblock %}

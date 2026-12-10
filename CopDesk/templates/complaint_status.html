@@ -1,153 +1,76 @@
 {% extends 'base.html' %}
-{% load static %}
+
+{% block title %}Track a complaint | PoliceConnect{% endblock %}
 {% block content %}
+<section class="pc-page-hero pc-page-hero-compact">
+    <div class="container">
+        <span class="pc-kicker">HERE'S WHERE THINGS STAND</span>
+        <h1>Track your complaint</h1>
+        <p>Enter your reference number to check the latest available status.</p>
+    </div>
+</section>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>PoliceConnect | Complaint Status</title>
-
-     <link rel="stylesheet" href="{% static 'css/complaint_status.css' %}">
-</head>
-
-<body>
-
-    <section class="banner">
-        <h1>Complaint Status</h1>
-        <p>Track the progress of your submitted complaint.</p>
-    </section>
-
-    <main class="status-container">
-
-        <h2>Track Your Complaint</h2>
-
-        <p class="intro">
-            Enter the unique Complaint ID received after successful
-            complaint registration to check its current status.
-        </p>
-
-        <!-- Complaint Tracking Form -->
-
-        <form action="{% url 'CopDesk:complaint_status' %}" method="get">
-
-            {% for field in form %}
-
-                <div class="form-group">
-
-                    <label for="{{ field.id_for_label }}">
-                        {{ field.label }}
-                    </label>
-
-                    {{ field }}
-
-                    {% for error in field.errors %}
-                        <p class="error">{{ error }}</p>
-                    {% endfor %}
-
-                </div>
-
-            {% endfor %}
-
-            <button type="submit">Check Status</button>
-
-        </form>
-
-        <!-- Complaint Details -->
-
-        {% if complaint %}
-
-            <div class="status-info">
-
-                <h3>Complaint Details</h3>
-
-                <p>
-                    <strong>Complaint ID:</strong>
-                    {{ complaint.complaint_id }}
-                </p>
-
-                <p>
-                    <strong>Name:</strong>
-                    {{ complaint.full_name }}
-                </p>
-
-                <p>
-                    <strong>Category:</strong>
-                    {{ complaint.complaint_type }}
-                </p>
-
-                <p>
-                    <strong>Subject:</strong>
-                    {{ complaint.subject }}
-                </p>
-
-                <p>
-                    <strong>Locality:</strong>
-                    {{ complaint.locality }}
-                </p>
-
-                <p>
-                    <strong>Police Station:</strong>
-                    {{ complaint.police_station }}
-                </p>
-
-                <p>
-                    <strong>Incident Date:</strong>
-                    {{ complaint.incident_date }}
-                </p>
-
-                <p>
-                    <strong>Submitted On:</strong>
-                    {{ complaint.created_at|date:"d M Y, h:i A" }}
-                </p>
-
-                <p>
-                    <strong>Current Status:</strong>
-                    <span class="current-status">
-                        {{ complaint.status }}
-                    </span>
-                </p>
-
+<div class="container pc-status-layout">
+    <section class="pc-status-card">
+        <div class="pc-status-heading">
+            <span class="pc-status-icon" aria-hidden="true">↗</span>
+            <div>
+                <h2>Look up a complaint</h2>
+                <p>Use the unique Complaint ID provided after registration.</p>
             </div>
-
-        {% elif searched and not form.errors %}
-
-            <div class="not-found">
-                <strong>Complaint Not Found!</strong>
-                <p>
-                    No complaint was found for the entered Complaint ID.
-                    Please check your reference number and try again.
-                </p>
-            </div>
-
-        {% endif %}
-
-        <!-- Complaint Stages -->
-
-        <div class="steps">
-
-            <h3>Possible Complaint Stages</h3>
-
-            <ol>
-                <li>Complaint Submitted</li>
-                <li>Under Review</li>
-                <li>In Progress</li>
-                <li>Resolved</li>
-            </ol>
-
         </div>
 
-        <p class="note">
-            Complaint information is retrieved from the PoliceConnect
-            database. Status updates depend on the information updated
-            by the authorized administrator.
-        </p>
+        <form action="{% url 'CopDesk:complaint_status' %}" method="get">
+            {% for field in form %}
+                <div class="pc-form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}<p class="pc-field-error">{{ error }}</p>{% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary pc-submit-btn">Check status <span aria-hidden="true">→</span></button>
+        </form>
 
-    </main>
+        {% if complaint %}
+            <div class="pc-status-result">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <h3>Complaint status</h3>
+                    <span class="pc-status-badge">{{ complaint.status }}</span>
+                </div>
+                <dl class="pc-detail-list">
+                    <div><dt>Complaint ID</dt><dd>{{ complaint.complaint_id }}</dd></div>
+                    <div><dt>Submitted</dt><dd>{{ complaint.created_at|date:"d M Y, h:i A" }}</dd></div>
+                    <div><dt>Last updated</dt><dd>{{ complaint.updated_at|date:"d M Y, h:i A" }}</dd></div>
+                    {% if complaint.assigned_station__name %}<div><dt>Assigned station</dt><dd>{{ complaint.assigned_station__name }}</dd></div>{% endif %}
+                </dl>
+                <h3 class="mt-4">Status timeline</h3>
+                <ol class="pc-status-timeline">
+                    {% for event in complaint.status_history %}
+                        <li>
+                            <strong>{{ event.status }}</strong>
+                            <time datetime="{{ event.created_at|date:'c' }}">{{ event.created_at|date:"d M Y, h:i A" }}</time>
+                        </li>
+                    {% empty %}
+                        <li>Status history is not available yet.</li>
+                    {% endfor %}
+                </ol>
+            </div>
+        {% elif searched and not form.errors %}
+            <div class="alert alert-warning mt-4 mb-0" role="status">
+                <strong>Complaint not found.</strong> Check the reference number and try again.
+            </div>
+        {% endif %}
 
-</body>
-</html>
-
+        <div class="pc-status-steps">
+            <h3>Possible complaint stages</h3>
+            <ol>
+                <li><span>01</span>Complaint submitted</li>
+                <li><span>02</span>Under review</li>
+                <li><span>03</span>In progress</li>
+                <li><span>04</span>Resolved</li>
+            </ol>
+        </div>
+        <p class="pc-status-note">Status information depends on updates made by an authorized administrator.</p>
+    </section>
+</div>
 {% endblock %}

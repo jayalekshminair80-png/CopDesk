@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Verify staff sign in | PoliceConnect{% endblock %}
+{% block content %}
+<section class="container py-5" style="max-width: 560px">
+    <div class="pc-admin-card">
+        <span class="pc-kicker">STAFF ACCOUNT SECURITY</span>
+        <h1>Verify your sign in</h1>
+        <p>Enter the current code from your authenticator app, or use one unused recovery code.</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="pc-form-group">
+                <label for="{{ form.code.id_for_label }}">{{ form.code.label }}</label>
+                {{ form.code }}
+                {% for error in form.code.errors %}<p class="pc-field-error">{{ error }}</p>{% endfor %}
+            </div>
+            <button class="btn btn-primary pc-submit-btn" type="submit">Verify and continue</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

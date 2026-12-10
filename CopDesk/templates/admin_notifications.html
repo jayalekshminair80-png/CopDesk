@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Staff notifications | PoliceConnect{% endblock %}
+{% block content %}
+<section class="container py-5 pc-admin-page">
+    <a class="pc-admin-back" href="{% url 'CopDesk:admin_dashboard' %}">← Back to dashboard</a>
+    <h1>Staff notifications</h1>
+    <p>Updates relevant to your role and assigned cases.</p>
+    <div class="pc-admin-card">
+        {% for notification in notifications %}
+            <article class="border-bottom py-3">
+                <p class="mb-2">{{ notification.message }}</p>
+                <small class="text-muted">{{ notification.created_at|date:"d M Y, H:i" }}{% if notification.read_at %} · Read{% else %} · Unread{% endif %}</small>
+                {% if not notification.read_at %}
+                    <form method="post" action="{% url 'CopDesk:admin_mark_notification_read' notification.pk %}" class="mt-2">
+                        {% csrf_token %}
+                        <button class="btn btn-sm btn-outline-primary" type="submit">
+                            {% if notification.complaint %}Mark read and open case{% else %}Mark as read{% endif %}
+                        </button>
+                    </form>
+                {% elif notification.complaint %}
+                    <p class="mt-2 mb-0"><a href="{% url 'CopDesk:admin_complaint_detail' notification.complaint.complaint_id %}">Open case</a></p>
+                {% endif %}
+            </article>
+        {% empty %}
+            <p class="mb-0">No notifications yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

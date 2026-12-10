@@ -1,89 +1,99 @@
 {% extends 'base.html' %}
 {% load static %}
+{% block title %}Manage complaints | PoliceConnect{% endblock %}
 {% block content %}
-
 <link rel="stylesheet" href="{% static 'css/admin_complaints.css' %}">
 
-<div class="admin-complaints-container">
+<section class="admin-complaints-container">
+    <h1>All complaints</h1>
+    <p>Search and review cases. Unresolved complaints at least 14 days old are marked for follow-up.</p>
 
-    <h1>All Complaints</h1>
-    <p>View and manage complaints submitted by citizens.</p>
-
-    <form method="GET" class="complaint-search-form">
-
-    <input
-        type="text"
-        name="search"
-        placeholder="Search by Complaint ID, Name, Email or Police Station..."
-        value="{{ search_query }}"
-    >
-
-    <button type="submit">Search</button>
-
-    <a href="{% url 'CopDesk:admin_complaints' %}">Clear</a>
-
-</form>
-
+    <form method="get" class="complaint-search-form">
+        <label class="visually-hidden" for="complaint-search">Search complaints</label>
+        <input id="complaint-search" type="search" name="search" placeholder="Search by reference, name, email or station" value="{{ search_query }}">
+        <label for="complaint-status">Status</label>
+        <select id="complaint-status" name="status">
+            <option value="">All statuses</option>
+            {% for value, label in status_choices %}
+                <option value="{{ value }}"{% if status_filter == value %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <label for="complaint-station">Station</label>
+        <select id="complaint-station" name="station">
+            <option value="">All stations</option>
+            {% for station in stations %}
+                <option value="{{ station.pk }}"{% if station_filter == station.pk|stringformat:"s" %} selected{% endif %}>{{ station.name }} — {{ station.locality }}</option>
+            {% endfor %}
+        </select>
+        <label for="date-from">Submitted from</label>
+        <input id="date-from" type="date" name="date_from" value="{{ date_from }}">
+        <label for="date-to">Submitted to</label>
+        <input id="date-to" type="date" name="date_to" value="{{ date_to }}">
+        <label for="age-days">Minimum age in days</label>
+        <input id="age-days" type="number" min="1" max="3650" name="age_days" value="{{ age_days }}">
+        <label for="follow-up">Follow-up</label>
+        <select id="follow-up" name="follow_up">
+            <option value="">All</option>
+            <option value="yes"{% if request.GET.follow_up == 'yes' %} selected{% endif %}>Needs follow-up (14+ days)</option>
+        </select>
+        <button type="submit">Search</button>
+        <a href="{% url 'CopDesk:admin_complaints' %}">Clear</a>
+    </form>
 
     <div class="complaints-table-wrapper">
         <table>
             <thead>
                 <tr>
-                    <th>Complaint ID</th>
-                    <th>Citizen Name</th>
-                    <th>Complaint Type</th>
+                    <th>Reference</th>
+                    <th>Citizen</th>
+                    <th>Category</th>
                     <th>Subject</th>
-                    <th>Police Station</th>
-                    <th>Incident Date</th>
+                    <th>Station</th>
+                    <th>Incident date</th>
                     <th>Status</th>
-                    <th>Update Status</th>
+                    <th>Follow-up</th>
+                    <th>Update</th>
+                    <th>Case file</th>
                 </tr>
             </thead>
-
             <tbody>
                 {% for complaint in complaints %}
-                <tr>
-                    <td>{{ complaint.complaint_id }}</td>
-                    <td>{{ complaint.full_name }}</td>
-                    <td>{{ complaint.complaint_type }}</td>
-                    <td>{{ complaint.subject }}</td>
-                    <td>{{ complaint.police_station }}</td>
-                    <td>{{ complaint.incident_date }}</td>
-                   
-
-                <td>
-                    <form method="POST"
-                        action="{% url 'CopDesk:admin_update_complaint_status' complaint.complaint_id %}">
-
-                        {% csrf_token %}
-
-                        <select name="status" required>
-                            <option value="Pending" {% if complaint.status == 'Pending' %}selected{% endif %}>Pending</option>
-
-                            <option value="Under Review" {% if complaint.status == 'Under Review' %}selected{% endif %}>Under Review</option>
-
-                            <option value="In Progress" {% if complaint.status == 'In Progress' %}selected{% endif %}>In Progress</option>
-
-                            <option value="Resolved" {% if complaint.status == 'Resolved' %}selected{% endif %}>Resolved</option>
-                        </select>
+                    <tr>
+                        <td>{{ complaint.complaint_id }}</td>
+                        <td>{{ complaint.full_name }}</td>
+                        <td>{{ complaint.complaint_type }}</td>
+                        <td>{{ complaint.subject }}</td>
+                        <td>{% if complaint.assigned_station %}{{ complaint.assigned_station.name }}{% else %}{{ complaint.police_station }}{% endif %}</td>
+                        <td>{{ complaint.incident_date }}</td>
+                        <td>{{ complaint.status }}</td>
+                        <td>{% if complaint.needs_follow_up %}<strong>Follow up</strong>{% else %}—{% endif %}</td>
                         <td>
-                        <button type="submit" class="update-status-btn">
-                            Update
-                        </button>
+                            <form method="post" action="{% url 'CopDesk:admin_update_complaint_status' complaint.complaint_id %}" class="pc-inline-status-form">
+                                {% csrf_token %}
+                                <label class="visually-hidden" for="status-{{ complaint.pk }}">Status for {{ complaint.complaint_id }}</label>
+                                <select id="status-{{ complaint.pk }}" name="status" required>
+                                    {% for value, label in complaint.STATUS_CHOICES %}
+                                        <option value="{{ value }}"{% if complaint.status == value %} selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button type="submit" class="update-status-btn">Update</button>
+                            </form>
                         </td>
-                    </form>
-                </td>
-                </tr>
-
+                        <td><a href="{% url 'CopDesk:admin_complaint_detail' complaint.complaint_id %}">Open case</a></td>
+                    </tr>
                 {% empty %}
-                <tr>
-                    <td colspan="8">No complaints have been submitted yet.</td>
-                </tr>
+                    <tr><td colspan="10">No complaints match these filters.</td></tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
 
-</div>
-
+    {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pc-pagination" aria-label="Complaint pages">
+            {% if page_obj.has_previous %}<a href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}<a href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+        </nav>
+    {% endif %}
+</section>
 {% endblock %}

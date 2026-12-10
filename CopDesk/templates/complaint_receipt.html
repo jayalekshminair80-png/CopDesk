@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Complaint receipt | PoliceConnect{% endblock %}
+{% block content %}
+<section class="pc-page-hero pc-page-hero-compact">
+    <div class="container">
+        <span class="pc-kicker">REGISTRATION CONFIRMED</span>
+        <h1>Your complaint is registered</h1>
+        <p>Keep this reference number to check future status updates.</p>
+    </div>
+</section>
+
+<section class="container pc-receipt-wrap">
+    <div class="pc-receipt-card">
+        <div class="pc-receipt-mark" aria-hidden="true">✓</div>
+        <p class="pc-card-label">COMPLAINT REFERENCE</p>
+        <p class="pc-receipt-id">{{ receipt.complaint_id }}</p>
+        <dl class="pc-detail-list">
+            <div><dt>Submitted</dt><dd>{{ receipt.created_at|date:"d M Y, h:i A" }}</dd></div>
+            <div><dt>Current status</dt><dd>Pending</dd></div>
+        </dl>
+        <p class="pc-privacy-note">This receipt is available only in the browser session used to submit the complaint. Store your reference number securely.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-primary pc-submit-btn" onclick="window.print()">Print receipt</button>
+            <a class="btn btn-outline-secondary" href="{% url 'CopDesk:complaint_status' %}?reference={{ receipt.complaint_id }}">Track this complaint</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

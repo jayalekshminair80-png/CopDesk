@@ -1,5 +1,6 @@
 from django import forms
-from .models import Complaint, ContactMessage
+from django.contrib.auth import get_user_model
+from .models import Complaint, ContactMessage, PoliceStation, StaffProfile
 import re
 
 
@@ -172,6 +173,47 @@ class AdminLoginForm(forms.Form):
     )
 
 
+class StaffMFACodeForm(forms.Form):
+    code = forms.CharField(
+        label='Authenticator or recovery code',
+        max_length=64,
+        widget=forms.TextInput(attrs={
+            'autocomplete': 'one-time-code',
+            'inputmode': 'numeric',
+            'placeholder': 'Enter your 6-digit code',
+        }),
+    )
+
+    def clean_code(self):
+        return self.cleaned_data['code'].strip().replace(' ', '').upper()
+
+
+class StaffRoleForm(forms.Form):
+    staff_user = forms.ModelChoiceField(
+        label='Staff account',
+        queryset=get_user_model().objects.none(),
+    )
+    role = forms.ChoiceField(choices=StaffProfile.ROLE_CHOICES)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['staff_user'].queryset = get_user_model().objects.filter(
+            is_staff=True,
+        ).order_by('username')
+
+
+class StaffAccountForm(forms.Form):
+    username = forms.CharField(max_length=150)
+    email = forms.EmailField()
+    role = forms.ChoiceField(choices=StaffProfile.ROLE_CHOICES)
+
+    def clean_username(self):
+        username = self.cleaned_data['username'].strip()
+        if get_user_model().objects.filter(username__iexact=username).exists():
+            raise forms.ValidationError('A staff account with this username already exists.')
+        return username
+
+
 
 class ComplaintStatusUpdateForm(forms.ModelForm):
 
@@ -180,4 +222,65 @@ class ComplaintStatusUpdateForm(forms.ModelForm):
         fields = ['status']
         widgets = {
             'status': forms.Select()
+        }
+
+
+class ComplaintAdminUpdateForm(forms.ModelForm):
+    assigned_officer = forms.ModelChoiceField(
+        queryset=get_user_model().objects.none(),
+        required=False,
+        empty_label='Unassigned',
+    )
+    internal_note = forms.CharField(
+        required=False,
+        max_length=2000,
+        widget=forms.Textarea(attrs={
+            'rows': 4,
+            'placeholder': 'Add a private note for authorized staff'
+        })
+    )
+
+    class Meta:
+        model = Complaint
+        fields = ['status', 'assigned_station', 'assigned_officer']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['assigned_station'].queryset = PoliceStation.objects.filter(
+            is_active=True,
+            is_verified=True
+        )
+        self.fields['assigned_officer'].queryset = get_user_model().objects.filter(
+            is_staff=True,
+            staff_profile__role=StaffProfile.CASE_OFFICER,
+        ).order_by('username')
+
+
+class PoliceStationForm(forms.ModelForm):
+    class Meta:
+        model = PoliceStation
+        fields = [
+            'name',
+            'locality',
+            'coverage_area',
+            'address',
+            'phone',
+            'email',
+            'is_active',
+            'is_verified',
+        ]
+        widgets = {
+            'coverage_area': forms.TextInput(attrs={
+                'placeholder': 'Areas served by this station'
+            }),
+            'address': forms.Textarea(attrs={
+                'rows': 3,
+                'placeholder': 'Official station address'
+            }),
+            'phone': forms.TextInput(attrs={
+                'placeholder': 'Verified contact number'
+            }),
+            'email': forms.EmailInput(attrs={
+                'placeholder': 'Verified contact email (optional)'
+            }),
         }

@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage complaint {{ complaint.complaint_id }} | PoliceConnect{% endblock %}
+{% block content %}
+<section class="container pc-admin-page">
+    <a class="pc-admin-back" href="{% url 'CopDesk:admin_complaints' %}">← Back to complaints</a>
+    <div class="pc-admin-heading">
+        <div>
+            <span class="pc-kicker">STAFF CASE WORKSPACE</span>
+            <h1>{{ complaint.complaint_id }}</h1>
+            <p>Review the report and update its status or station assignment.</p>
+        </div>
+        <span class="pc-status-badge">{{ complaint.status }}</span>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <section class="pc-admin-card">
+                <h2>Complaint information</h2>
+                <dl class="pc-detail-list">
+                    <div><dt>Citizen</dt><dd>{{ complaint.full_name }}</dd></div>
+                    <div><dt>Email</dt><dd><a href="mailto:{{ complaint.email }}">{{ complaint.email }}</a></dd></div>
+                    <div><dt>Phone</dt><dd>{{ complaint.phone }}</dd></div>
+                    <div><dt>Category</dt><dd>{{ complaint.complaint_type }}</dd></div>
+                    <div><dt>Subject</dt><dd>{{ complaint.subject }}</dd></div>
+                    <div><dt>Incident date</dt><dd>{{ complaint.incident_date }}</dd></div>
+                    <div><dt>Locality</dt><dd>{{ complaint.locality }}</dd></div>
+                    <div><dt>Requested station</dt><dd>{{ complaint.police_station }}</dd></div>
+                    <div><dt>Submitted</dt><dd>{{ complaint.created_at|date:"d M Y, h:i A" }}</dd></div>
+                </dl>
+                <h3>Description</h3>
+                <p class="pc-admin-description">{{ complaint.description }}</p>
+            </section>
+
+            <section class="pc-admin-card mt-4">
+                <h2>Status history</h2>
+                <ol class="pc-admin-timeline">
+                    {% for entry in status_history %}
+                        <li>
+                            <strong>{{ entry.status }}</strong>
+                            <span>{{ entry.created_at|date:"d M Y, h:i A" }}</span>
+                            {% if entry.changed_by %}<small>Updated by {{ entry.changed_by.username }}</small>{% endif %}
+                        </li>
+                    {% empty %}
+                        <li>No status history is available.</li>
+                    {% endfor %}
+                </ol>
+            </section>
+        </div>
+
+        <div class="col-lg-5">
+            <section class="pc-admin-card">
+                <h2>Update case</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="pc-form-group">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% for error in field.errors %}<p class="pc-field-error">{{ error }}</p>{% endfor %}
+                        </div>
+                    {% endfor %}
+                    <button class="btn btn-primary pc-submit-btn" type="submit">Save updates</button>
+                </form>
+            </section>
+            <section class="pc-admin-card mt-4">
+                <h2>Private staff notes</h2>
+                <p class="small text-muted">These notes are visible only to authorized staff.</p>
+                {% for note in internal_notes %}
+                    <article class="pc-note">
+                        <p>{{ note.note|linebreaksbr }}</p>
+                        <small>{{ note.author.username|default:"Staff" }} · {{ note.created_at|date:"d M Y, h:i A" }}</small>
+                    </article>
+                {% empty %}
+                    <p class="mb-0">No internal notes yet.</p>
+                {% endfor %}
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}

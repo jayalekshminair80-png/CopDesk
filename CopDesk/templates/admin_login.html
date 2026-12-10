@@ -1,36 +1,58 @@
 {% extends 'base.html' %}
 {% load static %}
+
+{% block title %}Admin sign in | PoliceConnect{% endblock %}
 {% block content %}
-
 <link rel="stylesheet" href="{% static 'css/admin_login.css' %}">
-<div class="admin-login-container">
-    <div class="admin-login-card">
 
-        <h2>PoliceConnect</h2>
-        <p class="subtitle">Administrator Login</p>
+<section class="pc-page-hero pc-page-hero-compact pc-login-page">
+    <div class="container pc-login-layout">
+        <div class="pc-login-intro">
+            <a class="pc-login-wordmark" href="{% url 'CopDesk:home' %}" aria-label="PoliceConnect home">
+                <img src="{% static 'images/policeconnect-mark.svg' %}" alt="">
+                <span>Police<span>Connect</span></span>
+            </a>
+            <span class="pc-kicker">AUTHORIZED STAFF ACCESS</span>
+            <h1>Welcome to your staff workspace.</h1>
+            <p>Sign in to manage complaint updates and station information through PoliceConnect.</p>
+            <div class="pc-login-assurance">
+                <span aria-hidden="true">01</span>
+                <p><strong>For authorized staff</strong><br>Access is limited to approved PoliceConnect staff accounts.</p>
+            </div>
+            <a class="pc-login-return" href="{% url 'CopDesk:home' %}">Return to the public portal <span aria-hidden="true">→</span></a>
+        </div>
 
-        {% if messages %}
-            {% for message in messages %}
-                <p class="message">{{ message }}</p>
-            {% endfor %}
-        {% endif %}
+        <section class="admin-login-card" aria-labelledby="admin-login-heading">
+            <span class="admin-login-kicker">STAFF PORTAL</span>
+            <h2 id="admin-login-heading">Sign in</h2>
+            <p class="subtitle">Use your authorized staff account to continue.</p>
 
-        <form method="POST">
-            {% csrf_token %}
+            {% if messages %}
+                <div class="admin-login-messages" aria-live="polite">
+                    {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} mb-3" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
 
-            {% for field in form %}
-                <label>{{ field.label }}</label>
-                {{ field }}
-
-                {% for error in field.errors %}
-                    <p class="error">{{ error }}</p>
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="admin-login-field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}
+                            <p class="admin-login-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
                 {% endfor %}
-            {% endfor %}
+                <button type="submit">Sign in to staff portal <span aria-hidden="true">→</span></button>
+            </form>
 
-            <button type="submit">Login to Dashboard</button>
-        </form>
-
+            <p class="admin-login-note">Keep your password private. Sign out after using a shared workstation.</p>
+        </section>
     </div>
-</div>
-
+</section>
 {% endblock %}

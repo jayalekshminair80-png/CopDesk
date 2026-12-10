@@ -1,85 +1,46 @@
 {% extends 'base.html' %}
-{% load static %}
+
+{% block title %}Contact us | PoliceConnect{% endblock %}
 {% block content %}
+<section class="pc-page-hero pc-page-hero-compact">
+    <div class="container">
+        <span class="pc-kicker">WE'D LOVE TO HEAR FROM YOU</span>
+        <h1>Let's talk.</h1>
+        <p>Questions about the PoliceConnect project? Send us a message.</p>
+    </div>
+</section>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PoliceConnect | Contact</title>
-    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
-</head>
-
-<body>
-
-    
-
-    <section class="banner">
-        <h1>Contact Us</h1>
-        <p>Have a question about PoliceConnect? Get in touch.</p>
+<div class="container pc-contact-layout">
+    <section class="pc-contact-intro">
+        <span class="pc-contact-icon" aria-hidden="true">@</span>
+        <span class="pc-kicker">GET IN TOUCH</span>
+        <h2>We're listening.</h2>
+        <p>Use the form to share a question or feedback about PoliceConnect. Please don't send emergency requests through this page.</p>
+        <div class="pc-contact-detail">
+            <span class="pc-contact-detail-label">EMAIL</span>
+            <a href="mailto:CopDesk@gmail.com">CopDesk@gmail.com</a>
+        </div>
+        <div class="pc-contact-detail">
+            <span class="pc-contact-detail-label">SUPPORT HOURS</span>
+            <span>To be announced</span>
+        </div>
+        <p class="pc-contact-disclaimer">Replace demonstration contact details with verified official information.</p>
     </section>
 
-    <main class="contact-container">
-
-        <section class="contact-card">
-            <h2>Contact Information</h2>
-
-            
-
-            <p>
-                <strong>Email:</strong><br>
-                CopDesk@gmail.com
-            </p>
-
-            <p>
-                <strong>Support Hours:</strong><br>
-                To be announced
-            </p>
-
-            <p>
-                Replace these demonstration details with
-                verified official contact information.
-            </p>
-        </section>
-
-        <section class="contact-card">
-            <h2>Send a Message</h2>
-
-           <form action="{% url 'CopDesk:contact' %}" method="post">
-    {% csrf_token %}
-
-    {% if messages %}
-        {% for message in messages %}
-            <div class="success-message">
-                {{ message }}
-            </div>
-        {% endfor %}
-    {% endif %}
-
-    {% for field in form %}
-        <label for="{{ field.id_for_label }}">
-            {{ field.label }}
-        </label>
-
-        {{ field }}
-
-        {% for error in field.errors %}
-            <p style="color: red; font-size: 13px;">
-                {{ error }}
-            </p>
-        {% endfor %}
-    {% endfor %}
-
-    <button type="submit">Send Message</button>
-</form>
-        </section>
-
-    </main>
-
-    
-
-</body>
-</html>
-
+    <section class="pc-form-card pc-contact-form-card">
+        <span class="pc-form-step">SEND A MESSAGE</span>
+        <h2>How can we help?</h2>
+        <form action="{% url 'CopDesk:contact' %}" method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="pc-form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}<p class="pc-field-error">{{ error }}</p>{% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary pc-submit-btn">Send message <span aria-hidden="true">→</span></button>
+        </form>
+    </section>
+</div>
 {% endblock %}

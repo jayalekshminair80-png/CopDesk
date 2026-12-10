@@ -1,0 +1,4 @@
+Django>=6.1,<6.2
+cryptography>=44,<50
+pyotp>=2.9,<3
+qrcode>=8,<9

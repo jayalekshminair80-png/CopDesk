@@ -1,121 +1,97 @@
 {% extends 'base.html' %}
-{% load static%}
+{% load static %}
+
+{% block title %}File a complaint | PoliceConnect{% endblock %}
 {% block content %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PoliceConnect | File Complaint</title>
+<section class="pc-page-hero pc-page-hero-compact">
+    <div class="container">
+        <span class="pc-kicker">WE'RE HERE TO LISTEN</span>
+        <h1>File a complaint</h1>
+        <p>Share the details needed to register your concern.</p>
+    </div>
+</section>
 
-    <link rel="stylesheet" href="{% static 'css/file_complaint.css' %}">
-</head>
+<div class="container pc-form-layout">
+    <section class="pc-form-card">
+        {% if otp_sent %}
+            <span class="pc-form-step">SECURE YOUR SUBMISSION</span>
+            <h2>Email verification</h2>
+            <p class="pc-form-intro">Enter the verification code sent to your email to complete your complaint registration.</p>
+        {% else %}
+            <span class="pc-form-step">STEP 1 OF 2</span>
+            <h2>Complaint details</h2>
+            <p class="pc-form-intro">Complete the form below. Fields marked as required must be filled in.</p>
+        {% endif %}
 
-<body>
+        <ol class="pc-form-progress" aria-label="Complaint registration progress">
+            <li class="{% if otp_sent %}is-complete{% endif %}"{% if not otp_sent %} aria-current="step"{% endif %}>
+                <span class="pc-form-progress-number">{% if otp_sent %}✓{% else %}1{% endif %}</span>
+                <span>Complaint details</span>
+            </li>
+            <li{% if otp_sent %} aria-current="step"{% endif %}>
+                <span class="pc-form-progress-number">2</span>
+                <span>Email verification</span>
+            </li>
+        </ol>
 
+        <form action="{% url 'CopDesk:file_complaint' %}" method="post">
+            {% csrf_token %}
 
-    <section class="page-banner">
-        <h1>File a Complaint</h1>
-        <p>Provide the details needed to register your complaint.</p>
-    </section>
-
-    <main class="form-container">
-       {% if otp_sent %}
-                <h2>Email Verification</h2>
+            {% if not otp_sent %}
+                {% for field in form %}
+                    <div class="pc-form-group">
+                        <label for="{{ field.id_for_label }}">{% if field.name == 'locality' %}Locality or district{% else %}{{ field.label }}{% endif %}</label>
+                        {{ field }}
+                        {% if field.name == 'locality' %}
+                            <div class="pc-locality-map" data-geojson-url="{% static 'geo/kerala-districts.geojson' %}">
+                                <div class="pc-locality-map-heading">
+                                    <h3 id="kerala-map-heading">Choose a Kerala district</h3>
+                                    <p>Select a district from the map or the list below.</p>
+                                </div>
+                                <label for="kerala-district-select">Choose a district</label>
+                                <select id="kerala-district-select" class="pc-district-select">
+                                    <option value="">Loading districts…</option>
+                                </select>
+                                <div class="pc-district-map" id="kerala-district-map" role="group" aria-labelledby="kerala-map-heading">
+                                    <p class="pc-map-loading">Loading district map…</p>
+                                    <svg class="pc-district-map-svg" viewBox="0 0 480 640" role="group" aria-label="Interactive map of Kerala districts" hidden></svg>
+                                </div>
+                                <p class="pc-map-status" id="kerala-map-status" role="status" aria-live="polite">The selected district will appear here.</p>
+                                <p class="pc-map-privacy">The map adds the district name to your locality field. It does not record exact coordinates.</p>
+                                <p class="pc-map-attribution">Boundary data: <a href="https://www.geoboundaries.org/api/current/gbOpen/IND/ADM2/">geoBoundaries India ADM2</a>, 2021; source: Pathways Data / LGDirectory; <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p>
+                            </div>
+                        {% endif %}
+                        {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                        {% for error in field.errors %}<p class="pc-field-error">{{ error }}</p>{% endfor %}
+                    </div>
+                {% endfor %}
+                <p class="pc-privacy-note">Share only information relevant to your complaint. Never include passwords or banking PINs. <a href="{% url 'CopDesk:privacy' %}">Read our privacy notice</a>.</p>
+                <button type="submit" name="action" value="send_otp" class="btn btn-primary pc-submit-btn">Continue to email verification <span aria-hidden="true">→</span></button>
+                <button type="submit" name="action" value="save_draft" formnovalidate class="btn btn-outline-secondary pc-save-btn">Save and continue later</button>
+                <p class="pc-save-note">Your draft stays in this browser session. Use a personal device for sensitive information.</p>
             {% else %}
-                <h2>Complaint Registration Form</h2>
+                {% for field in otp_form %}
+                    <div class="pc-form-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}<p class="pc-field-error">{{ error }}</p>{% endfor %}
+                    </div>
+                {% endfor %}
+                <button type="submit" name="action" value="verify_otp" class="btn btn-primary pc-submit-btn">Verify and submit complaint <span aria-hidden="true">→</span></button>
+                <button type="submit" name="action" value="resend_otp" class="btn btn-outline-secondary pc-resend-btn">Resend verification code</button>
             {% endif %}
-
-        
-
-       <form action="{% url 'CopDesk:file_complaint' %}" method="post">
-    {% csrf_token %}
-
-    {% if messages %}
-        {% for message in messages %}
-            <div class="info">{{ message }}</div>
-        {% endfor %}
-    {% endif %}
-
-    {% if not otp_sent %}
-
-        {% for field in form %}
-            <div class="form-group">
-
-                <label for="{{ field.id_for_label }}">
-                    {{ field.label }}
-                </label>
-
-                {{ field }}
-
-                {% for error in field.errors %}
-                    <p style="color:red; font-size:13px;">
-                        {{ error }}
-                    </p>
-                {% endfor %}
-
-            </div>
-        {% endfor %}
-
-        <p class="privacy-note">
-            Submit only information necessary for your complaint.
-            Do not include passwords or banking PINs.
-        </p>
-
-        <button type="submit"
-                name="action"
-                value="send_otp"
-                class="submit-btn">
-            Send OTP to Email
-        </button>
-
-    {% else %}
-
-       
-
-        
-
-        {% for field in otp_form %}
-            <div class="form-group">
-
-                <label for="{{ field.id_for_label }}">
-                    {{ field.label }}
-                </label>
-
-                {{ field }}
-
-                {% for error in field.errors %}
-                    <p style="color:red;">
-                        {{ error }}
-                    </p>
-                {% endfor %}
-
-            </div>
-        {% endfor %}
-
-        <button type="submit"
-                name="action"
-                value="verify_otp"
-                class="submit-btn">
-            Verify OTP & Register Complaint
-        </button>
-
-        <button type="submit"
-                name="action"
-                value="resend_otp"
-                class="submit-btn"
-                style="margin-top:12px;">
-            Resend OTP
-        </button>
-
-    {% endif %}
-
-</form>
-    </main>
-
-    
-
-</body>
-</html>
-
+        </form>
+    </section>
+    <aside class="pc-form-aside">
+        <span class="pc-aside-icon" aria-hidden="true">✦</span>
+        <h2>Your information matters.</h2>
+        <p>Take a moment to review your details before submitting. You can use your complaint reference number to check its status later.</p>
+        <div class="pc-aside-divider"></div>
+        <p><a href="{% url 'CopDesk:help' %}">View help and FAQs</a> · <a href="{% url 'CopDesk:privacy' %}">Privacy notice</a></p>
+        <p class="small mb-0"><strong>Need urgent help?</strong><br>This project is not monitored for emergencies. Contact your local emergency service directly.</p>
+    </aside>
+</div>
+{% if not otp_sent %}
+    <script src="{% static 'js/complaint-locality-map.js' %}" defer></script>
+{% endif %}
 {% endblock %}

@@ -1,74 +1,30 @@
-<style>
-    .pc-footer {
-        background: #102b46;
-        color: #d7e2ec;
-        padding: 35px 6% 18px;
-        font-family: Arial, sans-serif;
-        margin-top: 45px;
-    }
-
-    .pc-footer-content {
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 25px;
-    }
-
-    .pc-footer h3 {
-        color: #42c7b5;
-        margin-top: 0;
-    }
-
-    .pc-footer a {
-        display: block;
-        color: #d7e2ec;
-        text-decoration: none;
-        margin: 10px 0;
-        font-size: 14px;
-    }
-
-    .pc-footer a:hover {
-        color: #42c7b5;
-    }
-
-    .pc-footer-bottom {
-        border-top: 1px solid #355069;
-        margin-top: 25px;
-        padding-top: 18px;
-        text-align: center;
-        font-size: 13px;
-    }
-</style>
-
 <footer class="pc-footer">
-    <div class="pc-footer-content">
-
-        <div>
-            <h3>PoliceConnect</h3>
-            <p>
-                Your voice matters. Your safety comes first.
-            </p>
-            <p>Powered by CopDesk</p>
+    <div class="container">
+        <div class="row gy-4 align-items-start">
+            <div class="col-lg-5">
+                <a class="pc-footer-brand" href="{% url 'CopDesk:home' %}">Police<span>Connect</span></a>
+                <p class="pc-footer-copy">A simpler way to connect citizens with the right information and services.</p>
+            </div>
+            <div class="col-6 col-lg-3">
+                <h2 class="pc-footer-heading">Explore</h2>
+                <a href="{% url 'CopDesk:about' %}">About us</a>
+                <a href="{% url 'CopDesk:file_complaint' %}">File a complaint</a>
+                <a href="{% url 'CopDesk:complaint_status' %}">Track a complaint</a>
+                <a href="{% url 'CopDesk:station_directory' %}">Station directory</a>
+                <a href="{% url 'CopDesk:help' %}">Help & FAQ</a>
+                <a href="{% url 'CopDesk:privacy' %}">Privacy notice</a>
+                {% if not request.user.is_authenticated or not request.user.is_staff %}
+                    <a href="{% url 'CopDesk:admin_login' %}">Staff sign in</a>
+                {% endif %}
+            </div>
+            <div class="col-6 col-lg-4">
+                <h2 class="pc-footer-heading">Need urgent help?</h2>
+                <p class="mb-0">For emergencies, contact your local emergency service directly.</p>
+            </div>
         </div>
-
-        <div>
-            <h3>Quick Links</h3>
-            <a href="/">Home</a>
-            <a href="/about/">About Us</a>
-            <a href="/file-complaint/">File a Complaint</a>
-            <a href="/complaint-status/">Track Complaint</a>
+        <div class="pc-footer-bottom">
+            <span>&copy; 2026 PoliceConnect · Powered by CopDesk</span>
+            <span>Built for a more connected community.</span>
         </div>
-
-        <div>
-            <h3>Contact</h3>
-            <p>Email: CopDesk@gmail.com.com</p>
-            <p>For emergencies, contact your local emergency service.</p>
-        </div>
-
-    </div>
-
-    <div class="pc-footer-bottom">
-        &copy; 2026 PoliceConnect | CopDesk.
-        All rights reserved.
     </div>
 </footer>

@@ -1,71 +1,100 @@
-<style>
-    .pc-header {
-        background: #102b46;
-        color: white;
-        padding: 16px 6%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 15px;
-        font-family: Arial, sans-serif;
-    }
-
-    .pc-logo {
-        font-size: 25px;
-        font-weight: bold;
-        color: #ffffff;
-        text-decoration: none;
-    }
-
-    .pc-logo span {
-        color: #42c7b5;
-    }
-
-    .pc-nav {
-        display: flex;
-        gap: 18px;
-        flex-wrap: wrap;
-    }
-
-    .pc-nav a {
-        color: #ffffff;
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 600;
-        transition: 0.3s;
-    }
-
-    .pc-nav a:hover {
-        color: #42c7b5;
-    }
-
-    .pc-nav .pc-nav-button {
-        background: #42c7b5;
-        color: #102b46;
-        padding: 10px 15px;
-        border-radius: 6px;
-    }
-
-    .pc-nav .pc-nav-button:hover {
-        background: #ffffff;
-        color: #102b46;
-    }
-</style>
-
-<header class="pc-header">
-    <a href="/" class="pc-logo">
-        Police<span>Connect</span>
-    </a>
-
-    <nav class="pc-nav">
-        <a href="/">Home</a>
-        <a href="/about/">About</a>
-        <a href="{% url 'CopDesk:file_complaint' %}">File Complaint</a>
-        <a href="{% url 'CopDesk:complaint_status' %}">Complaint Status</a>
-        <a href="/contact/">Contact</a>
-        <a href="{% url 'CopDesk:file_complaint' %}" class="pc-nav-button">
-            Get Help
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark pc-navbar" aria-label="Primary navigation">
+    <div class="container pc-sidebar-container">
+        <a class="navbar-brand pc-brand" href="{% url 'CopDesk:home' %}" aria-label="PoliceConnect home">
+            <img class="pc-brand-mark" src="{% static 'images/policeconnect-mark.svg' %}" alt="">
+            <span>Police<span class="pc-brand-accent">Connect</span></span>
         </a>
-    </nav>
+        <p class="pc-sidebar-label">YOUR SPACE</p>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"
+                aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavigation">
+            {% with request.resolver_match.url_name as current_page %}
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link{% if current_page == 'home' %} active{% endif %}" href="{% url 'CopDesk:home' %}"{% if current_page == 'home' %} aria-current="page"{% endif %}>
+                            <span class="pc-sidebar-icon" aria-hidden="true">01</span>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link{% if current_page == 'about' %} active{% endif %}" href="{% url 'CopDesk:about' %}"{% if current_page == 'about' %} aria-current="page"{% endif %}>
+                            <span class="pc-sidebar-icon" aria-hidden="true">02</span>About
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link{% if current_page == 'file_complaint' %} active{% endif %}" href="{% url 'CopDesk:file_complaint' %}"{% if current_page == 'file_complaint' %} aria-current="page"{% endif %}>
+                            <span class="pc-sidebar-icon" aria-hidden="true">03</span>File a complaint
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link{% if current_page == 'complaint_status' %} active{% endif %}" href="{% url 'CopDesk:complaint_status' %}"{% if current_page == 'complaint_status' %} aria-current="page"{% endif %}>
+                            <span class="pc-sidebar-icon" aria-hidden="true">04</span>Track status
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link{% if current_page == 'station_directory' %} active{% endif %}" href="{% url 'CopDesk:station_directory' %}"{% if current_page == 'station_directory' %} aria-current="page"{% endif %}>
+                            <span class="pc-sidebar-icon" aria-hidden="true">05</span>Station directory
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link{% if current_page == 'contact' %} active{% endif %}" href="{% url 'CopDesk:contact' %}"{% if current_page == 'contact' %} aria-current="page"{% endif %}>
+                            <span class="pc-sidebar-icon" aria-hidden="true">06</span>Contact
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link{% if current_page == 'help' %} active{% endif %}" href="{% url 'CopDesk:help' %}"{% if current_page == 'help' %} aria-current="page"{% endif %}>
+                            <span class="pc-sidebar-icon" aria-hidden="true">07</span>Help & FAQ
+                        </a>
+                    </li>
+                    {% if request.user.is_authenticated and request.user.is_staff %}
+                        <li class="nav-item">
+                            <form class="pc-sidebar-logout" method="post" action="{% url 'CopDesk:admin_logout' %}">
+                                {% csrf_token %}
+                                <button class="nav-link pc-admin-login-link pc-logout-button" type="submit">
+                                    <span class="pc-sidebar-icon" aria-hidden="true">08</span>Sign out
+                                </button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link pc-admin-login-link{% if current_page == 'admin_login' %} active{% endif %}" href="{% url 'CopDesk:admin_login' %}"{% if current_page == 'admin_login' %} aria-current="page"{% endif %}>
+                                <span class="pc-sidebar-icon" aria-hidden="true">08</span>Admin sign in
+                            </a>
+                        </li>
+                    {% endif %}
+                    <li class="nav-item pc-nav-action">
+                        <a class="btn btn-primary pc-nav-cta" href="{% url 'CopDesk:file_complaint' %}">Get help <span aria-hidden="true">→</span></a>
+                    </li>
+                </ul>
+            {% endwith %}
+        </div>
+        <div class="pc-sidebar-bottom">
+            <span class="pc-sidebar-bottom-mark" aria-hidden="true">!</span>
+            <p><strong>Need urgent help?</strong><br>Contact your local emergency service directly.</p>
+        </div>
+    </div>
+</nav>
+
+<header class="pc-topbar" aria-label="Service shortcuts">
+    <div class="pc-topbar-context">
+        <span class="pc-topbar-indicator" aria-hidden="true"></span>
+        <div>
+            <strong>PUBLIC SERVICE PORTAL</strong>
+            <span>Connecting citizens with local services</span>
+        </div>
+    </div>
+    <div class="pc-topbar-actions">
+        <a class="pc-topbar-track" href="{% url 'CopDesk:complaint_status' %}">Track a complaint <span aria-hidden="true">↗</span></a>
+        {% if request.user.is_authenticated and request.user.is_staff %}
+            <form class="pc-topbar-logout" method="post" action="{% url 'CopDesk:admin_logout' %}">
+                {% csrf_token %}
+                <button class="pc-topbar-admin" type="submit">Sign out</button>
+            </form>
+        {% else %}
+            <a class="pc-topbar-admin" href="{% url 'CopDesk:admin_login' %}">Admin sign in <span aria-hidden="true">↗</span></a>
+        {% endif %}
+        <a class="btn pc-topbar-cta" href="{% url 'CopDesk:file_complaint' %}">File a complaint <span aria-hidden="true">→</span></a>
+    </div>
 </header>

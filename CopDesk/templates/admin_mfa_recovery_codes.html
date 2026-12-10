@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Save recovery codes | PoliceConnect{% endblock %}
+{% block content %}
+<section class="container py-5" style="max-width: 680px">
+    <div class="pc-admin-card">
+        <span class="pc-kicker">STAFF ACCOUNT SECURITY</span>
+        <h1>Save your recovery codes</h1>
+        <p>Each code works once if you cannot access your authenticator. Store these somewhere private; they will not be shown again.</p>
+        <ul class="list-group mb-4">
+            {% for code in recovery_codes %}<li class="list-group-item"><code>{{ code }}</code></li>{% endfor %}
+        </ul>
+        <a class="btn btn-primary" href="{% url 'CopDesk:admin_dashboard' %}">Continue to staff workspace</a>
+    </div>
+</section>
+{% endblock %}

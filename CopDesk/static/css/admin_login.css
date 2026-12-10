@@ -1,86 +1,243 @@
-.admin-login-container {
-    min-height: 75vh;
-    display: flex;
-    justify-content: center;
+.pc-login-page {
+    min-height: 36rem;
+    padding: clamp(2.5rem, 6vw, 5rem) 0;
+    background:
+        radial-gradient(ellipse at 18% 12%, rgba(22, 125, 131, .08), transparent 32%),
+        var(--pc-paper);
+}
+
+.pc-login-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 29rem);
+    gap: clamp(2rem, 7vw, 6rem);
     align-items: center;
-    padding: 40px 20px;
-    background: #f4f7fb;
+    max-width: 1080px;
+}
+
+.pc-login-intro {
+    max-width: 34rem;
+}
+
+.pc-login-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    margin-bottom: clamp(2.25rem, 5vw, 4rem);
+    color: var(--pc-navy);
+    font-size: 1.15rem;
+    font-weight: 750;
+    letter-spacing: -.03em;
+    text-decoration: none;
+}
+
+.pc-login-wordmark img {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.pc-login-wordmark > span > span {
+    color: var(--pc-gold-ink);
+}
+
+.pc-login-intro .pc-kicker,
+.admin-login-kicker {
+    display: block;
+    color: var(--pc-gold-ink);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+}
+
+.pc-login-intro h1 {
+    max-width: 31rem;
+    margin: .9rem 0 1rem;
+    color: var(--pc-navy);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 750;
+    letter-spacing: -.045em;
+    line-height: 1.12;
+}
+
+.pc-login-intro > p {
+    max-width: 29rem;
+    color: var(--pc-muted);
+    font-size: 1rem;
+}
+
+.pc-login-assurance {
+    display: flex;
+    max-width: 29rem;
+    gap: .8rem;
+    align-items: flex-start;
+    margin: 1.8rem 0 1.5rem;
+    padding: 1rem;
+    border: 1px solid #d5e8e8;
+    border-radius: .75rem;
+    background: #eef7f7;
+}
+
+.pc-login-assurance > span {
+    display: grid;
+    width: 1.8rem;
+    height: 1.8rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--pc-gold);
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 800;
+}
+
+.pc-login-assurance p {
+    margin: 0;
+    color: var(--pc-muted);
+    font-size: .83rem;
+    line-height: 1.55;
+}
+
+.pc-login-assurance strong {
+    color: var(--pc-ink);
+}
+
+.pc-login-return {
+    color: var(--pc-gold-ink);
+    font-size: .86rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pc-login-return:hover {
+    color: var(--pc-navy);
+    text-decoration: underline;
 }
 
 .admin-login-card {
     width: 100%;
-    max-width: 430px;
-    background: #ffffff;
-    padding: 40px;
-    border-radius: 16px;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 10px 35px rgba(15, 35, 55, 0.09);
+    padding: clamp(1.5rem, 4vw, 2.35rem);
+    border: 1px solid var(--pc-line);
+    border-top: 4px solid var(--pc-gold);
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: var(--pc-shadow);
+    animation: pc-rise-in .6s both;
+}
+
+.admin-login-kicker {
+    margin-bottom: .6rem;
 }
 
 .admin-login-card h2 {
-    color: #10243a;
-    text-align: center;
-    font-size: 29px;
-    margin-bottom: 8px;
+    margin: 0 0 .35rem;
+    color: var(--pc-navy);
+    font-size: 1.65rem;
+    font-weight: 750;
+    letter-spacing: -.035em;
 }
 
 .admin-login-card .subtitle {
-    text-align: center;
-    color: #64748b;
-    margin-bottom: 30px;
+    margin: 0 0 1.6rem;
+    color: var(--pc-muted);
+    font-size: .88rem;
 }
 
-.admin-login-card label {
+.admin-login-field {
+    margin: 1rem 0;
+}
+
+.admin-login-field label {
     display: block;
-    color: #10243a;
-    font-weight: 600;
-    margin-bottom: 8px;
+    margin-bottom: .45rem;
+    color: var(--pc-ink);
+    font-size: .86rem;
+    font-weight: 700;
 }
 
-.admin-login-card input {
+.admin-login-field input {
+    display: block;
     width: 100%;
-    padding: 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    outline: none;
-    font-size: 14px;
+    min-height: 3rem;
+    padding: .72rem .85rem;
+    border: 1px solid #d6dee7;
+    border-radius: .55rem;
+    background: #fff;
+    color: var(--pc-ink);
+    font: inherit;
+    font-size: .92rem;
+    transition: border-color .15s ease, box-shadow .15s ease;
 }
 
-.admin-login-card input:focus {
-    border-color: #0d9488;
-    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+.admin-login-field input:focus {
+    border-color: var(--pc-gold);
+    outline: 0;
+    box-shadow: 0 0 0 .2rem rgba(22, 125, 131, .18);
 }
 
 .admin-login-card button {
+    display: flex;
     width: 100%;
-    padding: 14px;
-    background: #0d9488;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 600;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    margin-top: 1.5rem;
+    border: 1px solid var(--pc-navy);
+    border-radius: .6rem;
+    background: var(--pc-navy);
+    color: #fff;
+    font: inherit;
+    font-weight: 750;
     cursor: pointer;
-    transition: 0.3s;
+    transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 
 .admin-login-card button:hover {
-    background: #0f766e;
+    transform: translateY(-2px);
+    border-color: #10263b;
+    background: #10263b;
+    box-shadow: 0 8px 20px rgba(16, 31, 51, .12);
 }
 
-.admin-login-card .error {
-    color: #dc2626;
-    font-size: 13px;
-    margin-top: -12px;
-    margin-bottom: 15px;
+.admin-login-card button:focus-visible {
+    outline: 3px solid rgba(22, 125, 131, .45);
+    outline-offset: 3px;
 }
 
-.admin-login-card .message {
-    background: #fee2e2;
-    color: #b91c1c;
-    padding: 12px;
-    border-radius: 7px;
-    margin-bottom: 18px;
-    font-size: 14px;
+.admin-login-error {
+    margin: .4rem 0 0;
+    color: #b42318;
+    font-size: .82rem;
+}
+
+.admin-login-note {
+    margin: 1.4rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--pc-line);
+    color: var(--pc-muted);
+    font-size: .78rem;
+    text-align: center;
+}
+
+@media (max-width: 767.98px) {
+    .pc-login-page {
+        min-height: 0;
+        padding: 2.25rem 0 3rem;
+    }
+
+    .pc-login-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .pc-login-wordmark {
+        margin-bottom: 2rem;
+    }
+
+    .pc-login-intro h1 {
+        font-size: clamp(2rem, 8vw, 2.6rem);
+    }
+
+    .admin-login-card {
+        max-width: 34rem;
+    }
 }

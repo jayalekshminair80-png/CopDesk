@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Set up staff verification | PoliceConnect{% endblock %}
+{% block content %}
+<section class="container py-5" style="max-width: 720px">
+    <div class="pc-admin-card">
+        <span class="pc-kicker">STAFF ACCOUNT SECURITY</span>
+        <h1>Set up authenticator verification</h1>
+        <p>Open Microsoft Authenticator or Google Authenticator on your phone, tap <strong>+</strong>, then scan this code.</p>
+        <p class="text-center my-4">
+            <img
+                src="data:image/svg+xml;base64,{{ qr_code_data }}"
+                width="220"
+                height="220"
+                alt="Authenticator setup QR code"
+            >
+        </p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="pc-form-group">
+                <label for="{{ form.code.id_for_label }}">Enter the six-digit code from the app</label>
+                {{ form.code }}
+                {% for error in form.code.errors %}<p class="pc-field-error">{{ error }}</p>{% endfor %}
+            </div>
+            <button class="btn btn-primary pc-submit-btn" type="submit">Verify and finish setup</button>
+        </form>
+        <p class="small text-muted mt-3 mb-0">You must confirm a current authenticator code before staff access is enabled.</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Police station directory | PoliceConnect{% endblock %}
+{% block content %}
+<section class="pc-page-hero pc-page-hero-compact">
+    <div class="container">
+        <span class="pc-kicker">LOCAL SERVICE INFORMATION</span>
+        <h1>Police station directory</h1>
+        <p>Find verified station contact and coverage information.</p>
+    </div>
+</section>
+
+<section class="container pc-directory-wrap">
+    <form method="get" class="pc-directory-search" role="search">
+        <label class="visually-hidden" for="station-search">Search station, locality, or area</label>
+        <input id="station-search" name="q" value="{{ search_query }}" type="search" placeholder="Search station, locality, or area">
+        <button class="btn btn-primary pc-submit-btn" type="submit">Search</button>
+        {% if search_query %}<a class="btn btn-outline-secondary" href="{% url 'CopDesk:station_directory' %}">Clear</a>{% endif %}
+    </form>
+
+    <div class="row g-3">
+        {% for station in stations %}
+            <div class="col-md-6">
+                <article class="pc-station-card h-100">
+                    <span class="pc-kicker">{{ station.locality }}</span>
+                    <h2>{{ station.name }}</h2>
+                    <p><strong>Coverage:</strong> {{ station.coverage_area }}</p>
+                    <p><strong>Address:</strong> {{ station.address|linebreaksbr }}</p>
+                    {% if station.phone %}<p><strong>Phone:</strong> <a href="tel:{{ station.phone }}">{{ station.phone }}</a></p>{% endif %}
+                    {% if station.email %}<p class="mb-0"><strong>Email:</strong> <a href="mailto:{{ station.email }}">{{ station.email }}</a></p>{% endif %}
+                </article>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="pc-empty-state">
+                    <h2>No verified stations listed yet</h2>
+                    <p class="mb-0">Station records are managed by authorized staff. Please check back later or contact your local station through its official public channels.</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
